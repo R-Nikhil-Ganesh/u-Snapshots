@@ -1,0 +1,97 @@
+{% extends "layout.html" %}
+{% block title %}Results for {{ subreddit }}{% endblock %}
+{% block main %}
+<div>
+    <div class="container tight-gap">
+      <div class="scale-wrapper">
+      <h1 class="text-center mb-4">Sentiment Results for <span class="text-primary">r/{{ subreddit }}</span></h1>
+
+      {% if data %}
+      <div class="row row-cols-1 row-cols-md-3 g-4 text-center">
+        <div class="col">
+          <div class="card shadow-sm border-start border-4 border-success">
+            <div class="card-body">
+              <h6 class="card-title">Average Title Sentiment [-1 to +1]</h6>
+              <p class="fs-4 text-success">{{ data["average_title_sentiment"] | round(3) }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card shadow-sm border-start border-4 border-info">
+            <div class="card-body">
+              <h6 class="card-title">Average Comment Sentiment [-1 to +1]</h6>
+              <p class="fs-4 text-info">{{ data["average_comment_sentiment"] | round(3) }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card shadow-sm border-start border-4 border-warning">
+            <div class="card-body">
+              <h6 class="card-title">Title Variance</h6>
+              <p class="fs-4 text-warning">{{ data["variance_title_sentiment"] | round(3) }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card shadow-sm border-start border-4 border-warning">
+            <div class="card-body">
+              <h6 class="card-title">Comment Variance</h6>
+              <p class="fs-4 text-warning">{{ data["variance_comment_sentiment"] | round(3) }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card shadow-sm border-start border-4 border-success">
+            <div class="card-body">
+              <h6 class="card-title">Most Positive Title</h6>
+              <blockquote class="blockquote fst-italic text-success small">"{{ data["most_positive_title"]["title"] }}"</blockquote>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card shadow-sm border-start border-4 border-danger">
+            <div class="card-body">
+              <h6 class="card-title">Most Negative Title</h6>
+              <blockquote class="blockquote fst-italic text-danger small">"{{ data["most_negative_title"]["title"] }}"</blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+  </div>
+
+  
+
+    <!-- Charts Section -->
+    <div class="row g-4 tight-gap">
+      <div class="col-lg-6">
+        <div class="card text-bg-dark shadow">
+          <div class="card-header">
+            <h5 class="mb-0">Avg Title vs Comment Sentiment</h5>
+          </div>
+          <div class="card-body">
+            <canvas id="avgSentimentChart" height="200"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card text-bg-dark shadow">
+          <div class="card-header">
+            <h5 class="mb-0">Sentiment of Individual Titles</h5>
+          </div>
+          <div class="card-body">
+            <canvas id="titleSentimentsChart" height="300"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+
+<!-- Pass data to JS -->
+<script>
+  const sentimentData = {{ data | tojson | safe }};
+</script>
+<script src="/static/sripts.js"></script>
+
+{% endblock %}

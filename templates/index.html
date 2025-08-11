@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+{% block title %}u/Snapshots : Reddit Sentiment Analyzer{% endblock %}
+{% block main %}
+
+<!-- Hero Section -->
+<div class="d-flex flex-column justify-content-center align-items-center min-vh-100 bg-dark text-light text-center px-3">
+  <h1 class="display-3 fw-bold mb-4">u/Snapshots</h1>
+  <p class="lead text-secondary">Analyze the vibe of any subreddit , clear and clean.</p>
+  <hr class="border-light opacity-25 w-75 my-4 mb-5">
+
+  <form method="POST" id="analyzeForm" action="/" class="w-100" style="max-width: 400px;">
+    <div class="input-group input-group-lg mb-3">
+      <input type="text" class="form-control" placeholder="Enter subreddit" name="subreddit" required>
+      <button class="btn-reddit-orange" type="submit">Analyze</button>
+    </div>
+  </form>
+  <!-- From Uiverse.io by Nawsome --> 
+
+<div id= "loading" class="loadingspinner">
+  <div id="square1"></div>
+  <div id="square2"></div>
+  <div id="square3"></div>
+  <div id="square4"></div>
+  <div id="square5"></div>
+</div>
+
+
+  <div class="card text-bg-dark border-light mt-4" style="max-width: 700px;">
+    <div class="card-header">
+      <h4 class="mb-0">What does this do?</h4>
+    </div>
+    <div class="card-body">
+      <ul class="list-unstyled text-start">
+        <li> Average title sentiment</li>
+        <li> Average comment sentiment</li>
+        <li> Title and comment sentiment variance</li>
+        <li> Most positive title (from top 15 posts)</li>
+        <li> Most negative title (from top 15 posts)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script src="/static/sripts.js"></script>
+{% endblock %}

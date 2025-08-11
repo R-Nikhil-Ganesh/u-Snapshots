@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+{% block title %}Top 30 Subreddits!{% endblock %}
+{% block main %}
+<div class="container my-4">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-reddit text-white">
+            <h2 class="mb-0 text-center">-- Top 30 Subreddits --</h2>
+        </div>
+        <div class="card-body">
+            <p class="lead text-secondary text-center mb-4">
+                Click "Analyze!" to run sentiment analysis on these popular subreddits!
+            </p>
+
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+                {% for i in top %}
+                <div class="col">
+                    <div class="card h-100 border-light shadow-sm">
+                        <div class="card-body d-flex flex-column justify-content-between">
+                            <h5 class="card-title mb-3">
+                                <a href="https://reddit.com/r/{{ i }}" target="_blank" >
+                                    <span class="badge bg-info text-dark fs-6">r/{{ i }}</span>
+                                </a>
+                            </h5>
+                            <form method="post" action="/">
+                                <input type="hidden" name="subreddit" value="{{ i }}">
+                                <button class="btn btn-primary w-100" type="submit">
+                                     Analyze!
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

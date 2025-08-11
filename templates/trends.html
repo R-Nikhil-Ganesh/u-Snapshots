@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+{% block title %}Trends over time{% endblock %}
+{% block main %}
+<div class="container my-4">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-reddit text-white">
+            <h2 class="mb-0 text-center">-- Sentiment Trends --</h2>
+        </div>
+        <div class="card-body">
+            <form id="trendsForm" class="row g-3 align-items-center" onsubmit="return false;">
+                <div class="col-md-6">
+                    <label for="subreddit" class="form-label fw-bold">Choose subreddit:</label>
+                    <select id="subreddit" class="form-select">
+                        {% for sub in subreddits %}
+                            <option value="{{ sub }}">r/{{ sub }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6 d-flex align-items-end">
+                    <button id="loadTrends" type="button" class="btn btn-warning w-100 fw-bold">
+                        Show Trends
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+     <div style="height: 400px;" class="mt-3">
+                <canvas id="trendChart"></canvas>
+            </div>
+        </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/static/trends.js"></script>
+{% endblock %}
